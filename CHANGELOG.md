@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Calendar Versioning](https://calver.org/) of
 the following form: YYYY.0M.0D.
 
+## 2025.12.10
+
+### Added
+
+- Tests for LogicGates methods.
+- Example applications of the component.
+
+### Updated
+
+- Changed kernel implementation since it didn't adhere to component usage.
+- Moved compute back into kernel
+
+
 ## 2025.11.21
 
 ### Added
