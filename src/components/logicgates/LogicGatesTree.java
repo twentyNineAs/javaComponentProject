@@ -53,14 +53,22 @@ public class LogicGatesTree extends LogicGatesSecondary {
     private Operator operator;
 
     /**
-     * Creator of Initial Representation.
+     * Boolean value.
      */
-    private void createNewRep() {
+    private Boolean value;
+
+    /**
+     * Creator of Initial Representation.
+     *
+     * @param boolIn
+     */
+    private void createNewRep(Boolean boolIn) {
         this.size = 0;
         this.height = 0;
         this.operator = null;
         this.leftGate = null;
         this.rightGate = null;
+        this.value = boolIn;
     }
 
     /*
@@ -71,7 +79,17 @@ public class LogicGatesTree extends LogicGatesSecondary {
      * No argument constructor.
      */
     public LogicGatesTree() {
-        this.createNewRep();
+        Boolean boolIn = null;
+        this.createNewRep(boolIn);
+    }
+
+    /**
+     * Boolean constructor.
+     *
+     * @param boolIn
+     */
+    public LogicGatesTree(Boolean boolIn) {
+        this.createNewRep(boolIn);
     }
 
     /*
@@ -90,7 +108,7 @@ public class LogicGatesTree extends LogicGatesSecondary {
 
     @Override
     public final void clear() {
-        this.createNewRep();
+        this.createNewRep(null);
     }
 
     @Override
@@ -109,7 +127,8 @@ public class LogicGatesTree extends LogicGatesSecondary {
         this.operator = localSource.operator;
         this.leftGate = localSource.leftGate;
         this.rightGate = localSource.rightGate;
-        localSource.createNewRep();
+        this.value = localSource.value;
+        localSource.createNewRep(this.value);
     }
 
     /*
@@ -119,7 +138,7 @@ public class LogicGatesTree extends LogicGatesSecondary {
     @Override
     public final void assemble(Operator op, LogicGates first,
             LogicGates second) {
-        assert this.operator != null : "Violation of: root is not null";
+        assert op != null : "Violation of: root is not null";
         assert first != null : "Violation of: first is not null";
         assert second != null : "Violation of: second is not null";
         assert first != this : "Violation of: first is not this";
@@ -153,6 +172,7 @@ public class LogicGatesTree extends LogicGatesSecondary {
             this.rightGate = new LogicGatesTree();
         }
         this.rightGate.transferFrom(localSecond);
+        this.value = this.compute();
     }
 
     @Override
@@ -173,9 +193,49 @@ public class LogicGatesTree extends LogicGatesSecondary {
         LogicGatesTree localSecond = (LogicGatesTree) second;
         localFirst.transferFrom(this.leftGate);
         localSecond.transferFrom(this.rightGate);
-        this.createNewRep();
+        this.createNewRep(null);
 
         return localOperator;
+    }
+
+    /**
+     * Computes the final boolean value for the entirety of {@code this}, and
+     * returns said boolean.
+     *
+     * @return the final boolean value
+     * @ensures compute = compute(first) operator compute(second)
+     */
+    @Override
+    public boolean compute() {
+        boolean computation = false;
+
+        if (this.size() > 0) {
+            switch (this.operator) {
+                case AND:
+                    computation = this.leftGate.value && this.rightGate.value;
+                    break;
+                case OR:
+                    computation = this.leftGate.value || this.rightGate.value;
+                    break;
+                case XOR:
+                    computation = this.leftGate.value ^ this.rightGate.value;
+                    break;
+                case NAND:
+                    computation = !(this.leftGate.value
+                            && this.rightGate.value);
+                    break;
+                case NOR:
+                    computation = !(this.leftGate.value
+                            || this.rightGate.value);
+                    break;
+                default:
+                    break;
+            }
+        } else {
+            computation = this.value;
+        }
+
+        return computation;
     }
 
     @Override

@@ -11,9 +11,9 @@ public interface LogicGatesKernel extends Standard<LogicGates> {
      */
     enum Operator {
         /**
-         * Negative, Or, And, Exclusive Or, Not Or, Not And Operators.
+         * Or, And, Exclusive Or, Not Or, Not And Operators.
          */
-        NEG, OR, AND, XOR, NOR, NAND
+        OR, AND, XOR, NOR, NAND
     }
 
     /**
@@ -46,6 +46,15 @@ public interface LogicGatesKernel extends Standard<LogicGates> {
      * @ensures this = compose(disassemble, first, second);
      */
     Operator disassemble(LogicGates first, LogicGates second);
+
+    /**
+     * Computes the final boolean value for the entirety of {@code this}, and
+     * returns said boolean.
+     *
+     * @return the final boolean value
+     * @ensures compute = compute(first) operator compute(second)
+     */
+    boolean compute();
 
     /**
      * Returns the size of {@code this}.
